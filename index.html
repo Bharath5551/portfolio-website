@@ -1,1007 +1,448 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bharath S Marambeed | Software Developer &amp; Generative AI Developer</title>
-
 <meta name="description" content="Bharath S Marambeed – Software Developer &amp; Generative AI Developer. Builds backend services, REST APIs, real-time web and Android apps, plus AI agents, RAG systems and NLP models.">
 <meta property="og:title" content="Bharath S Marambeed | Software Developer &amp; Generative AI Developer">
 <meta property="og:description" content="Software and generative AI projects – web, Android, REST APIs, and CASPER, an autonomous AI agent.">
 <meta property="og:url" content="https://bharathmportfolio.vercel.app/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#07080c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%2307080c%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2254%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%234ade80%22%3EBM%3C/text%3E%3C/svg%3E">
-
+<meta name="theme-color" content="#060608">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23060608%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2254%22 font-family=%22Arial%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23ff6b4a%22%3EBM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="style.css">
-
-<script>document.documentElement.classList.add("js");</script>
-
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but hushed: a premium developer site that lets the work glow in the dark
+   IDEA a planet-scale system at night: a lit globe with requests arcing between cities, like the networks his agents and APIs run on
+   PICTURE a rotating 3D dot globe with travelling arcs that tilts with the cursor, beside the name
+   COLOUR near-black #060608 ground, soft white ink, one warm accent #ff6b4a, glass panels at 4% white
+   TYPE Manrope 800 display + Inter text, JetBrains Mono only in the code window
+   LAYOUT laptop: name left, globe right, stats under; phone: globe behind the name, everything in one column */
+:root{color-scheme:dark;--bg:#060608;--ink:#ededf0;--mute:#8d8d9a;--ac:#ff6b4a;--ac2:#ffb199;--gl:rgba(255,255,255,.035);--ln:rgba(255,255,255,.09)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-.03em;line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(34px,5vw,56px);text-wrap:balance}
+.band{padding:clamp(72px,10vw,140px) max(5vw,16px);position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:60ch;margin:16px 0 0}
+.sub{color:var(--ac);font-weight:600;font-size:15px;margin:0 0 14px}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));z-index:70}
+#cd,#cr{position:fixed;top:0;left:0;pointer-events:none;z-index:95;border-radius:50%;transform:translate(-100px,-100px)}
+#cd{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--ac)}
+#cr{width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(255,255,255,.4);transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+#cr.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(255,107,74,.12);border-color:var(--ac)}
+@media(hover:none){#cd,#cr{display:none}}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(14,14,20,.55);border:1px solid var(--ln);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);width:max-content;max-width:calc(100% - 24px)}
+.logo{font:800 18px Manrope,sans-serif;text-decoration:none;margin-right:8px}
+.logo b{color:var(--ac)}
+nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;align-items:center}
+nav ul a{display:block;padding:9px 14px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s,background .2s}
+nav ul a:hover,nav ul a.on{color:var(--ink);background:rgba(255,255,255,.07)}
+nav .res{background:var(--ink);color:#0a0a0d}
+nav .res:hover{background:var(--ac);color:#0a0a0d}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:110px max(5vw,16px) 64px}
+.hero::before{content:"";position:absolute;width:70vmax;height:70vmax;right:-20vmax;top:-10vmax;background:radial-gradient(circle,rgba(255,107,74,.16),transparent 60%);pointer-events:none}
+.hgrid{position:relative;max-width:1240px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center}
+.globe{position:relative;aspect-ratio:1;width:100%;max-height:78svh;justify-self:center}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--gl);border:1px solid var(--ln);padding:8px 16px;border-radius:999px;font-size:14px;color:var(--mute);margin-bottom:26px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.name{font-size:clamp(46px,7.2vw,104px);line-height:.98}
+.name .w{display:block;overflow:hidden;padding-bottom:.06em}
+.name .w span{display:inline-block;transform:translateY(110%);animation:up 1.1s cubic-bezier(.16,1,.3,1) forwards;background:linear-gradient(180deg,#fff 30%,#9a9aa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.name .w:nth-child(2) span{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.role{font:700 clamp(20px,2.4vw,28px) Manrope,sans-serif;margin:20px 0 10px;min-height:1.3em;color:var(--ac2)}
+.cur{display:inline-block;width:2px;height:1em;background:var(--ac);vertical-align:-3px;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.intro{color:var(--mute);max-width:46ch;margin:0 0 30px;font-size:17px}
+.fade{opacity:0;animation:fin 1s .6s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes fin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--ln);color:var(--ink);background:var(--gl);cursor:pointer;transition:transform .2s ease-out,background .25s,color .25s,border-color .25s}
+.btn.fill{background:var(--ink);color:#0a0a0d;border-color:var(--ink)}
+.btn:hover{background:var(--ac);border-color:var(--ac);color:#0a0a0d}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.stats{display:flex;flex-wrap:wrap;gap:36px;margin-top:44px}
+.stats b{display:block;font:800 clamp(34px,4vw,48px) Manrope,sans-serif;line-height:1;font-variant-numeric:tabular-nums}
+.stats small{color:var(--mute);font-size:14px}
+.mq{border-block:1px solid var(--ln);overflow:hidden;padding:22px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:48px;padding-right:48px;animation:slide 45s linear infinite;font:800 clamp(28px,4vw,52px) Manrope,sans-serif;letter-spacing:-.02em}
+.mq span:nth-child(odd){color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)}
+.mq span:nth-child(even){color:var(--ink)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.facts{margin:32px 0 0;border-top:1px solid var(--ln)}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.facts dt{font-weight:600}.facts dd{margin:0;color:var(--mute)}
+.term{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--ln);border-radius:20px;overflow:hidden;font:14px/1.75 "JetBrains Mono",monospace;position:sticky;top:96px;box-shadow:0 40px 80px -40px rgba(255,107,74,.25)}
+.term .top{display:flex;gap:8px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--ln);font-size:13px;color:var(--mute)}
+.term .top i{width:11px;height:11px;border-radius:50%;background:#3a3a44}
+.term .top i:last-of-type{margin-right:8px}
+.term pre{margin:0;padding:20px 22px;min-height:340px;white-space:pre-wrap;overflow-wrap:anywhere}
+.k{color:#ff8a7a}.s{color:var(--ac2)}.f{color:#9fd0ff}.c{color:#5d5d6a}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.glass{background:var(--gl);border:1px solid var(--ln);border-radius:20px;position:relative;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,107,74,.13),transparent 45%)}
+.glass:hover::before{opacity:1}
+.grp{padding:22px}
+.grp h3{font-size:18px;margin-bottom:14px}
+.grp ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.grp li{padding:6px 12px;border-radius:999px;border:1px solid var(--ln);font-size:14px;color:#c9c9d2;transition:border-color .2s,color .2s,transform .2s}
+.grp li:hover{border-color:var(--ac);color:var(--ink);transform:translateY(-2px)}
+.head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;margin-bottom:40px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border:1px solid var(--ln);border-radius:999px;background:var(--gl)}
+.filters button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:none;color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer;transition:.2s}
+.filters button.on{background:var(--ink);color:#0a0a0d}
+.filters button:not(.on):hover{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;transition:transform .2s ease-out,border-color .3s}
+.card:hover{border-color:rgba(255,107,74,.35)}
+.card.hide{display:none}
+.art{aspect-ratio:16/10;margin:10px 10px 0;border-radius:14px;overflow:hidden;position:relative;background:#0d0d13 radial-gradient(circle at 70% 20%,rgba(255,107,74,.18),transparent 55%)}
+.art::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.art img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.16,1,.3,1);opacity:.92}
+.card:hover .art img{transform:scale(1.05)}
+.art svg{width:100%;height:100%;display:block;position:relative;z-index:1}
+.art svg text{font:600 13px Inter,sans-serif;fill:#ededf0}
+.flow{stroke-dasharray:5 8;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.card .bd{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;position:relative}
+.kind{font-size:13px;font-weight:600;color:var(--ac);margin-bottom:6px}
+.card h3{font-size:24px;margin-bottom:8px}
+.card p{color:var(--mute);margin:0 0 16px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:#c9c9d2}
+.lk{display:flex;gap:10px;margin-top:auto}
+.lk a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border:1px solid var(--ln);border-radius:999px;transition:.2s}
+.lk a:hover{background:var(--ink);color:#0a0a0d}
+.tl{position:relative;margin-top:48px;padding-left:40px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:1px;background:var(--ln)}
+#tlf{position:absolute;left:10px;top:6px;width:3px;height:0;border-radius:2px;background:linear-gradient(var(--ac2),var(--ac));box-shadow:0 0 14px var(--ac)}
+.step{position:relative;overflow:visible;margin-bottom:20px;padding:24px 26px;display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:8px 32px}
+.step::after{content:"";position:absolute;left:-35px;top:30px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--ac)}
+.step time{font-weight:600;color:var(--ac2);white-space:nowrap;font-size:15px}
+.step h3{font-size:22px}
+.step .org{color:var(--mute);margin:4px 0 10px;font-weight:500}
+.step ul{margin:0;padding-left:18px;color:#c9c9d2}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;margin-top:40px}
+.cert{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);align-items:center;gap:22px;padding:10px 22px 10px 10px}
+.cert button{border:0;padding:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden}
+.cert img{transition:transform .5s}
+.cert button:hover img{transform:scale(1.06)}
+.cert p{margin:0;color:var(--mute);font-size:14px}
+.cert h3{font-size:19px;margin:4px 0}
+#lb{position:fixed;inset:0;z-index:99;background:rgba(4,4,6,.92);backdrop-filter:blur(8px);display:none;place-items:center;padding:24px}
+#lb.on{display:grid}
+#lb img{max-height:88vh;border-radius:12px;animation:pop .4s cubic-bezier(.16,1,.3,1)}
+#lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--ln);background:var(--gl);color:var(--ink);font-size:24px;cursor:pointer}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.contact{overflow:hidden}
+.contact::before{content:"";position:absolute;width:60vmax;height:60vmax;left:-15vmax;bottom:-35vmax;background:radial-gradient(circle,rgba(255,107,74,.14),transparent 60%);pointer-events:none}
+.cgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.contact h2{font-size:clamp(44px,7vw,92px)}
+.links{display:flex;flex-direction:column;gap:10px}
+.links>*{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:62px;padding:10px 22px;text-decoration:none;transition:transform .25s,border-color .25s}
+.links a:hover{transform:translateX(6px);border-color:var(--ac)}
+.links b{font-weight:600}.links span{color:var(--mute);overflow-wrap:anywhere}
+.copy{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);background:none;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:hover{background:var(--ink);color:#0a0a0d}
+footer{border-top:1px solid var(--ln);color:var(--mute);padding:24px max(5vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px}
+footer a{color:var(--ink);text-decoration:none}
+.rv{opacity:0;transform:translateY(32px);filter:blur(6px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter 1s}
+.rv.in,.noobs .rv{opacity:1;transform:none;filter:none}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.globe{position:absolute;right:-30%;top:-8%;width:100%;max-height:none;opacity:.55;z-index:0}.hgrid>div:first-child{position:relative;z-index:1}}
+@media(max-width:820px){.chips{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.about,.cgrid{grid-template-columns:minmax(0,1fr)}.term{position:static}nav ul li.hm{display:none}}
+@media(max-width:600px){.chips{grid-template-columns:minmax(0,1fr)}nav{padding-left:14px}nav ul a{padding:9px 10px}nav ul li.hx{display:none}.step{grid-template-columns:minmax(0,1fr);padding:20px}.cert{grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:14px}.facts div{grid-template-columns:minmax(0,1fr);gap:0}.globe{right:-45%;width:130%}.stats{gap:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.name .w span{transform:none}.fade{opacity:1}.rv{opacity:1;transform:none;filter:none}}
+</style>
 </head>
-
 <body>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-<div class="scroll-progress" aria-hidden="true"></div>
-
-<svg class="ill-defs" width="0" height="0" aria-hidden="true" focusable="false">
-<defs>
-<pattern id="ig-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="rgba(255,255,255,0.04)"/></pattern>
-<radialGradient id="ig-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4ade80" stop-opacity=".3"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></radialGradient>
-<linearGradient id="ig-db" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14261d"/><stop offset=".5" stop-color="#1c3a2a"/><stop offset="1" stop-color="#14261d"/></linearGradient>
-<linearGradient id="ig-hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1d26"/><stop offset="1" stop-color="#2a1416"/></linearGradient>
-<linearGradient id="ig-gauge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#60a5fa"/><stop offset=".45" stop-color="#4ade80"/><stop offset=".75" stop-color="#fbbf24"/><stop offset="1" stop-color="#f87171"/></linearGradient>
-<marker id="ig-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-<marker id="ig-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-<marker id="ig-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#f87171" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
-</defs>
-</svg>
-
-<div class="backdrop" aria-hidden="true">
-<div class="backdrop-grid"></div>
-<div class="backdrop-glow glow-a"></div>
-<div class="backdrop-glow glow-b"></div>
-<div class="backdrop-noise"></div>
-</div>
-
-<!-- ================= NAVBAR ================= -->
-
-<header class="navbar">
-
-<nav class="nav-inner" aria-label="Primary">
-
-<a href="#home" class="logo" aria-label="Bharath S Marambeed – home">
-<span class="logo-mark">BM</span>
-<span class="logo-text">Bharath<span class="logo-dot">.</span></span>
-</a>
-
-<ul class="nav-links" id="nav-links">
-<li><a href="#about">About</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#projects">AI Projects</a></li>
-<li><a href="#web-projects">Software Projects</a></li>
-<li><a href="#internships">Experience</a></li>
-<li><a href="#certifications">Certificates</a></li>
-<li><a href="#contact">Contact</a></li>
-<li class="nav-cta-mobile"><a href="https://drive.google.com/file/d/1_I1sfTec0dO9A9qLCDuU9V-JLFVPWNDY/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume ↗</a></li>
-</ul>
-
-<a class="nav-cta" href="https://drive.google.com/file/d/1_I1sfTec0dO9A9qLCDuU9V-JLFVPWNDY/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-Resume
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-</a>
-
-<button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-<span></span><span></span>
-</button>
-
+<div id="bar"></div><div id="cd"></div><div id="cr"></div>
+<nav id="nav">
+  <a class="logo" href="#top">BM<b>.</b></a>
+  <ul>
+    <li class="hm"><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li class="hx"><a href="#experience">Experience</a></li>
+    <li class="hm"><a href="#contact">Contact</a></li>
+    <li><a class="res" href="https://drive.google.com/file/d/1_I1sfTec0dO9A9qLCDuU9V-JLFVPWNDY/view?usp=sharing">Resume ↗</a></li>
+  </ul>
 </nav>
 
+<header class="hero" id="top">
+  <div class="hgrid">
+    <div>
+      <div class="pill fade"><i></i>Open to software and Gen AI internships</div>
+      <h1 class="name"><span class="w"><span>Bharath S</span></span><span class="w"><span>Marambeed</span></span></h1>
+      <p class="role fade"><span id="type">Software Developer</span><span class="cur"></span></p>
+      <p class="intro fade">Final-year CSE student building backends, real-time apps and AI systems, from an autonomous agent to a RAG assistant.</p>
+      <div class="cta fade">
+        <a class="btn fill mag" href="#work">View projects</a>
+        <a class="btn mag" href="https://github.com/Bharath5551">GitHub ↗</a>
+      </div>
+      <div class="stats fade">
+        <div><b data-n="6">6</b><small>Projects</small></div>
+        <div><b data-n="3">3</b><small>Internships</small></div>
+        <div><b data-n="8.0" data-d="1">8.0</b><small>CGPA</small></div>
+      </div>
+    </div>
+    <div class="globe" aria-hidden="true"><canvas id="gl"></canvas></div>
+  </div>
 </header>
 
-<main id="main">
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
-<!-- ================= HERO ================= -->
-
-<section class="hero" id="home">
-
-<div class="hero-copy">
-
-<p class="badge reveal">
-<span class="badge-dot"></span>
-Open to software development &amp; Gen AI internships · Can start right away
-</p>
-
-<p class="hero-hello reveal">Hi, I'm <strong>Bharath S Marambeed</strong></p>
-
-<h1 class="hero-title reveal">
-Software Developer<br>
-<span class="amp">&amp;</span> Generative&nbsp;<em>AI</em><br>
-Developer
-</h1>
-
-<p class="hero-lead reveal">
-Final-year CSE student building software end to end — Java and Node.js backends, REST APIs, real-time web and Android apps — and generative AI systems with LLMs, from an autonomous agent to a RAG assistant. Three internships in Java and Python.
-</p>
-
-<div class="hero-actions reveal">
-
-<a href="#projects" class="btn btn-primary">
-View projects
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-</a>
-
-<a href="https://drive.google.com/file/d/1_I1sfTec0dO9A9qLCDuU9V-JLFVPWNDY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-Resume
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-</a>
-
-<a href="https://github.com/Bharath5551" target="_blank" rel="noopener noreferrer" class="btn btn-icon" aria-label="GitHub profile">
-<svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-</a>
-
-</div>
-
-<dl class="hero-stats reveal">
-<div><dt>Projects</dt><dd>06</dd></div>
-<div><dt>Internships</dt><dd>03</dd></div>
-<div><dt>CGPA</dt><dd>8.0</dd></div>
-</dl>
-
-</div>
-
-<div class="hero-visual reveal" aria-hidden="true">
-
-<div class="code-card spotlight">
-
-<div class="code-head">
-<span class="dots"><i></i><i></i><i></i></span>
-<span class="code-file">bharath.py</span>
-</div>
-
-<pre class="code-body"><code><span class="v">bharath</span> <span class="p">=</span> <span class="k">Developer</span>(
-    <span class="a">roles</span><span class="p">=</span>[<span class="s">"Software Developer"</span>,
-           <span class="s">"Gen AI Developer"</span>],
-    <span class="a">builds</span><span class="p">=</span>[<span class="s">"Web"</span>, <span class="s">"APIs"</span>, <span class="s">"Agents"</span>, <span class="s">"RAG"</span>],
-    <span class="a">stack</span><span class="p">=</span>[<span class="s">"Java"</span>, <span class="s">"Node.js"</span>, <span class="s">"Python"</span>],
-    <span class="a">data</span><span class="p">=</span>[<span class="s">"MongoDB"</span>, <span class="s">"ChromaDB"</span>],
-    <span class="a">flagship</span><span class="p">=</span><span class="s">"CASPER"</span>,
-)
-
-<span class="v">bharath</span>.<span class="k">build</span>().<span class="k">ship</span>().<span class="k">learn</span>()<span class="caret"></span></code></pre>
-
-</div>
-
-<div class="float-chip chip-a"><span class="chip-dot"></span>LLMs · RAG · Agents</div>
-<div class="float-chip chip-b"><span class="chip-dot blue"></span>Backend · REST APIs</div>
-
-</div>
-
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="rv">
+      <p class="sub">About me</p>
+      <h2>I build reliable software, and bring AI into it.</h2>
+      <p class="lead">I'm a final-year Computer Science Engineering student who works on both sides: backend services, REST APIs, real-time web apps and Android apps with Java, Node.js and MongoDB, and generative AI systems built with LLMs.</p>
+      <p class="lead">My main AI project, CASPER, is an autonomous agent I've been building on my own. I've also made a RAG study assistant and a toxicity detection model. Three internships in Java and Python taught me how real teams ship and debug code.</p>
+      <dl class="facts">
+        <div><dt>Education</dt><dd>B.Tech, CSE, Srinivas University, Mangalore. 2023 to 2027, CGPA 8.0/10</dd></div>
+        <div><dt>Location</dt><dd>Bangalore, Karnataka. Open to anywhere in India</dd></div>
+        <div><dt>Looking for</dt><dd>Full-time, on-site software development or generative AI internship</dd></div>
+      </dl>
+    </div>
+    <div class="term rv" aria-label="Code introduction">
+      <div class="top"><i></i><i></i><i></i>bharath.py</div>
+      <pre id="term"></pre>
+    </div>
+  </div>
+  <div class="wrap"><div class="chips" id="chips"></div></div>
 </section>
 
-<!-- ================= MARQUEE ================= -->
-
-<div class="marquee" aria-label="Technologies">
-<div class="marquee-track">
-<ul>
-<li>Java</li><li>Python</li><li>Node.js</li><li>LangChain</li><li>Spring Boot</li><li>RAG</li><li>Express.js</li><li>ChromaDB</li><li>MongoDB</li><li>PyTorch</li><li>REST APIs</li><li>Hugging Face</li><li>Docker</li><li>AI Agents</li><li>TypeScript</li><li>Socket.IO</li>
-</ul>
-<ul aria-hidden="true">
-<li>Java</li><li>Python</li><li>Node.js</li><li>LangChain</li><li>Spring Boot</li><li>RAG</li><li>Express.js</li><li>ChromaDB</li><li>MongoDB</li><li>PyTorch</li><li>REST APIs</li><li>Hugging Face</li><li>Docker</li><li>AI Agents</li><li>TypeScript</li><li>Socket.IO</li>
-</ul>
-</div>
-</div>
-
-<!-- ================= ABOUT ================= -->
-
-<section id="about" class="section">
-
-<header class="section-head reveal">
-<span class="section-index">01</span>
-<h2 class="section-title">About <em>me</em></h2>
-</header>
-
-<div class="about-grid">
-
-<p class="about-statement reveal">
-I build reliable <em>software</em> — and bring <em>AI</em> into it with LLMs, agents and RAG.
-</p>
-
-<div class="about-body reveal">
-
-<p>
-I'm a final-year Computer Science Engineering student and a software developer who works on both sides: backend services, REST APIs, real-time web apps and Android apps with Java, Node.js and MongoDB — and generative AI systems built with LLMs.
-</p>
-
-<p>
-My main AI project, CASPER, is an autonomous agent I've been building on my own, and I've also made a RAG study assistant and a toxicity detection model. Three internships in Java and Python taught me how real teams ship and debug code.
-</p>
-
-<p>
-I'm looking for a full-time, on-site software development or generative AI internship and can start right away, anywhere in India.
-</p>
-
-<ul class="about-facts">
-<li><span>Education</span>B.Tech, Computer Science Engineering — Srinivas University, Mangalore · 2023 – 2027 · CGPA 8.0/10</li>
-<li><span>Location</span>Bangalore, Karnataka · open to anywhere in India</li>
-<li><span>Looking for</span>Full-time, on-site software development or generative AI internship</li>
-<li><span>Software</span>Backend services, REST APIs, real-time web &amp; Android apps</li>
-<li><span>Gen AI</span>AI agents, RAG, NLP</li>
-</ul>
-
-</div>
-
-</div>
-
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="sub">Selected work</p><h2>Things I've built</h2></div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
 </section>
 
-<!-- ================= SKILLS ================= -->
-
-<section id="skills" class="section">
-
-<header class="section-head reveal">
-<span class="section-index">02</span>
-<h2 class="section-title">Technical <em>skills</em></h2>
-</header>
-
-<div class="skills-grid">
-
-<article class="skill-card spotlight reveal">
-<div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
-<h3>Languages</h3>
-<ul class="tags"><li>Python</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li></ul>
-</article>
-
-<article class="skill-card spotlight reveal">
-<div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></div>
-<h3>Backend &amp; Tools</h3>
-<ul class="tags"><li>REST APIs</li><li>Node.js</li><li>Express.js</li><li>Spring Boot</li><li>MongoDB</li><li>Docker</li><li>Git</li><li>Streamlit</li><li>Vercel</li></ul>
-</article>
-
-<article class="skill-card spotlight reveal">
-<div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
-<h3>Frontend</h3>
-<ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive Design</li></ul>
-</article>
-
-<article class="skill-card spotlight reveal">
-<div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 1.9 1.9.8-1.9.8L19 20.4l-.8-1.9-1.9-.8 1.9-.8z"/></svg></div>
-<h3>Generative AI</h3>
-<ul class="tags"><li>Prompt Engineering</li><li>RAG</li><li>LangChain</li><li>ChromaDB</li><li>LLM APIs</li><li>AI Agents</li><li>Hugging Face Transformers</li></ul>
-</article>
-
-<article class="skill-card spotlight reveal">
-<div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 6.8 10.2 11M7 17.2l3.2-4.2M14 12h3"/></svg></div>
-<h3>Machine Learning</h3>
-<ul class="tags"><li>PyTorch</li><li>NLP</li><li>Text Classification</li><li>Model Evaluation</li><li>Embeddings</li></ul>
-</article>
-
-<article class="skill-card spotlight reveal">
-<div class="skill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></div>
-<h3>CS Fundamentals</h3>
-<ul class="tags"><li>Data Structures</li><li>OOP</li><li>Debugging</li><li>SDLC</li></ul>
-</article>
-
-</div>
-
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="rv"><p class="sub">Experience</p><h2>Three internships, real teams</h2></div>
+    <div class="tl" id="tl"><div id="tlf"></div></div>
+  </div>
 </section>
 
-<!-- ================= AI PROJECTS ================= -->
-
-<section id="projects" class="section">
-
-<header class="section-head reveal">
-<span class="section-index">03</span>
-<h2 class="section-title">AI <em>projects</em></h2>
-</header>
-
-<div class="projects">
-
-<!-- CASPER -->
-
-<article class="project project-featured reveal">
-
-<div class="project-media spotlight">
-<div class="casper-visual">
-<svg class="casper-svg" viewBox="0 0 600 640" role="img" aria-labelledby="casper-svg-title casper-svg-desc">
-<title id="casper-svg-title">CASPER agent loop</title>
-<desc id="casper-svg-desc">A spoken goal, "CASPER, handle this", flows into the CASPER core, which runs a loop: goal, plan, execute, verify, remember. It works across any app, and risky actions wait for the user's approval.</desc>
-<defs>
-<radialGradient id="cv-core" cx="50%" cy="40%" r="60%">
-<stop offset="0" stop-color="#1f3b2b"/>
-<stop offset=".65" stop-color="#0f1a15"/>
-<stop offset="1" stop-color="#0b0e12"/>
-</radialGradient>
-<radialGradient id="cv-glow" cx="50%" cy="50%" r="50%">
-<stop offset="0" stop-color="#4ade80" stop-opacity=".35"/>
-<stop offset="1" stop-color="#4ade80" stop-opacity="0"/>
-</radialGradient>
-<linearGradient id="cv-ring" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#4ade80"/>
-<stop offset="1" stop-color="#60a5fa"/>
-</linearGradient>
-<pattern id="cv-grid" width="30" height="30" patternUnits="userSpaceOnUse">
-<path d="M30 0H0V30" fill="none" stroke="rgba(255,255,255,0.04)"/>
-</pattern>
-</defs>
-
-<rect width="600" height="640" fill="url(#cv-grid)"/>
-
-<!-- any-app corners -->
-<g class="cv-apps">
-<g transform="translate(64 214)"><rect x="-44" y="-15" width="88" height="30" rx="8"/><text y="5">VS Code</text></g>
-<g transform="translate(536 214)"><rect x="-44" y="-15" width="88" height="30" rx="8"/><text y="5">Chrome</text></g>
-<g transform="translate(64 430)"><rect x="-44" y="-15" width="88" height="30" rx="8"/><text y="5">Terminal</text></g>
-<g transform="translate(536 430)"><rect x="-44" y="-15" width="88" height="30" rx="8"/><text y="5">Finder</text></g>
-</g>
-
-<!-- spoken goal -->
-<g class="cv-voice" transform="translate(300 52)">
-<rect x="-148" y="-26" width="296" height="52" rx="26"/>
-<g class="cv-wave" transform="translate(-118 0)">
-<rect x="0" y="-6" width="3" height="12" rx="1.5"/><rect x="6" y="-11" width="3" height="22" rx="1.5"/><rect x="12" y="-4" width="3" height="8" rx="1.5"/><rect x="18" y="-9" width="3" height="18" rx="1.5"/>
-</g>
-<text x="12" y="6">“CASPER, handle this.”</text>
-</g>
-<path class="cv-link" d="M300 78 V127.0"/>
-
-<!-- loop -->
-<circle cx="300" cy="322" r="172" class="cv-ring"/>
-<circle cx="300" cy="322" r="172" class="cv-ring-flow"/>
-<path class="cv-chev" d="M-5 -6 L3 0 L-5 6" transform="translate(401.1 182.8) rotate(36)"/>
-<path class="cv-chev" d="M-5 -6 L3 0 L-5 6" transform="translate(463.6 375.2) rotate(108)"/>
-<path class="cv-chev" d="M-5 -6 L3 0 L-5 6" transform="translate(300.0 494.0) rotate(180)"/>
-<path class="cv-chev" d="M-5 -6 L3 0 L-5 6" transform="translate(136.4 375.2) rotate(252)"/>
-<path class="cv-chev" d="M-5 -6 L3 0 L-5 6" transform="translate(198.9 182.8) rotate(324)"/>
-
-<circle class="cv-runner" r="5">
-<animateMotion dur="9s" repeatCount="indefinite" path="M300 150 A172 172 0 1 1 299.99 150"/>
-</circle>
-
-<!-- core -->
-<circle cx="300" cy="322" r="130" fill="url(#cv-glow)"/>
-<g class="cv-orbit"><circle cx="300" cy="322" r="104"/></g>
-<circle cx="300" cy="322" r="88" fill="url(#cv-core)" class="cv-core"/>
-<text class="cv-core-title" x="300" y="326">CASPER</text>
-<text class="cv-core-sub" x="300" y="350">observe · reason · act</text>
-
-<g class="cv-node" transform="translate(300.0 150.0)">
-<rect x="-68.0" y="-23.0" width="136" height="46" rx="23"/>
-<text class="cv-num" x="-48.0" y="5">01</text>
-<text class="cv-label" x="-22.0" y="6">Goal</text>
-</g>
-<g class="cv-node" transform="translate(463.6 268.8)">
-<rect x="-68.0" y="-23.0" width="136" height="46" rx="23"/>
-<text class="cv-num" x="-48.0" y="5">02</text>
-<text class="cv-label" x="-22.0" y="6">Plan</text>
-</g>
-<g class="cv-node" transform="translate(401.1 461.2)">
-<rect x="-68.0" y="-23.0" width="136" height="46" rx="23"/>
-<text class="cv-num" x="-48.0" y="5">03</text>
-<text class="cv-label" x="-22.0" y="6">Execute</text>
-</g>
-<g class="cv-node" transform="translate(198.9 461.2)">
-<rect x="-68.0" y="-23.0" width="136" height="46" rx="23"/>
-<text class="cv-num" x="-48.0" y="5">04</text>
-<text class="cv-label" x="-22.0" y="6">Verify</text>
-</g>
-<g class="cv-node" transform="translate(136.4 268.8)">
-<rect x="-68.0" y="-23.0" width="136" height="46" rx="23"/>
-<text class="cv-num" x="-48.0" y="5">05</text>
-<text class="cv-label" x="-22.0" y="6">Remember</text>
-</g>
-
-<!-- footer facts -->
-<g class="cv-facts" transform="translate(0 590)">
-<g transform="translate(150 0)"><rect x="-136" y="-20" width="272" height="40" rx="20"/><path class="cv-shield" d="M-112 -9 l9 -4 9 4 v6 c0 6 -4 10 -9 12 c-5 -2 -9 -6 -9 -12z"/><text x="10" y="5">Risky actions ask first</text></g>
-<g transform="translate(450 0)"><rect x="-136" y="-20" width="272" height="40" rx="20"/><circle class="cv-dot" cx="-110" cy="0" r="5"/><text x="10" y="5">Local-first · Nemotron</text></g>
-</g>
-</svg>
-</div>
-</div>
-
-<div class="project-info">
-<span class="project-num">01 / Flagship · Autonomous AI Agent</span>
-<h3>CASPER</h3>
-<p class="project-sub">Cognitive Autonomous System for Personal Execution and Reasoning</p>
-<ul class="project-points">
-<li>Built a local-first AI agent that takes a goal, then plans, executes, verifies and remembers the result end to end.</li>
-<li>Uses NVIDIA Nemotron as the reasoning model, with prompts I designed for planning and tool use.</li>
-<li>Added a safety layer: high-risk actions pause for user approval through a desktop dialog.</li>
-</ul>
-<ol class="flow" aria-label="CASPER execution loop">
-<li>Goal</li><li>Plan</li><li>Execute</li><li>Verify</li><li>Remember</li>
-</ol>
-<ul class="tags"><li>TypeScript</li><li>LLMs</li><li>Prompt Engineering</li><li>NVIDIA Nemotron</li></ul>
-</div>
-
-</article>
-
-<!-- STUDY ASSISTANT -->
-
-<article class="project project-flip reveal">
-
-<div class="project-media spotlight">
-<div class="rag-visual">
-<svg class="rag-svg" viewBox="0 0 600 640" role="img" aria-labelledby="rag-svg-title rag-svg-desc">
-<title id="rag-svg-title">Study Assistant RAG pipeline</title>
-<desc id="rag-svg-desc">A student's question and their PDF course notes are turned into Hugging Face embeddings stored in ChromaDB. The most relevant chunks are retrieved and passed to Llama 3.1 on Groq, which writes a grounded answer that cites the exact file and page, and says so when the notes don't cover the question.</desc>
-<defs>
-<pattern id="rv-grid" width="30" height="30" patternUnits="userSpaceOnUse">
-<path d="M30 0H0V30" fill="none" stroke="rgba(255,255,255,0.04)"/>
-</pattern>
-<radialGradient id="rv-glow" cx="50%" cy="50%" r="50%">
-<stop offset="0" stop-color="#4ade80" stop-opacity=".3"/>
-<stop offset="1" stop-color="#4ade80" stop-opacity="0"/>
-</radialGradient>
-<linearGradient id="rv-db" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#14261d"/>
-<stop offset=".5" stop-color="#1c3a2a"/>
-<stop offset="1" stop-color="#14261d"/>
-</linearGradient>
-<marker id="rv-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-<path d="M1 1 L8 5 L1 9" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-</marker>
-</defs>
-
-<rect width="600" height="640" fill="url(#rv-grid)"/>
-
-<!-- question -->
-<g class="rv-question" transform="translate(300 52)">
-<rect x="-176" y="-26" width="352" height="52" rx="26"/>
-<text x="0" y="7">“Explain deadlock from my OS notes.”</text>
-</g>
-<path class="rv-link rv-link-blue" d="M300 78 V174" marker-end="url(#rv-arrow)"/>
-
-<!-- notes -->
-<g class="rv-docs" transform="translate(104 228)">
-<g transform="translate(10 -12) rotate(6)"><rect x="-34" y="-44" width="68" height="88" rx="6"/></g>
-<g transform="translate(5 -6) rotate(3)"><rect x="-34" y="-44" width="68" height="88" rx="6"/></g>
-<g class="rv-doc-front">
-<rect x="-34" y="-44" width="68" height="88" rx="6"/>
-<rect class="rv-pdf" x="-24" y="-34" width="28" height="14" rx="3"/>
-<text class="rv-pdf-text" x="-10" y="-23.5">PDF</text>
-<path d="M-24 -8H24M-24 2H18M-24 12H24M-24 22H10"/>
-</g>
-<text class="rv-caption" y="76">Course notes</text>
-</g>
-
-<path class="rv-link" d="M156 228 H218" marker-end="url(#rv-arrow)"/>
-
-<!-- embeddings -->
-<g class="rv-emb" transform="translate(300 228)">
-<rect class="rv-box" x="-72" y="-50" width="144" height="100" rx="14"/>
-<g class="rv-cells">
-<rect x="-56" y="-36" width="10" height="12" rx="2" style="opacity:0.5"/>
-<rect x="-42" y="-36" width="10" height="12" rx="2" style="opacity:0.3"/>
-<rect x="-28" y="-36" width="10" height="12" rx="2" style="opacity:0.75"/>
-<rect x="-14" y="-36" width="10" height="12" rx="2" style="opacity:0.15"/>
-<rect x="0" y="-36" width="10" height="12" rx="2" style="opacity:0.15"/>
-<rect x="14" y="-36" width="10" height="12" rx="2" style="opacity:1"/>
-<rect x="28" y="-36" width="10" height="12" rx="2" style="opacity:0.15"/>
-<rect x="42" y="-36" width="10" height="12" rx="2" style="opacity:0.5"/>
-<rect x="-56" y="-18" width="10" height="12" rx="2" style="opacity:1"/>
-<rect x="-42" y="-18" width="10" height="12" rx="2" style="opacity:0.15"/>
-<rect x="-28" y="-18" width="10" height="12" rx="2" style="opacity:1"/>
-<rect x="-14" y="-18" width="10" height="12" rx="2" style="opacity:0.3"/>
-<rect x="0" y="-18" width="10" height="12" rx="2" style="opacity:0.15"/>
-<rect x="14" y="-18" width="10" height="12" rx="2" style="opacity:0.15"/>
-<rect x="28" y="-18" width="10" height="12" rx="2" style="opacity:0.75"/>
-<rect x="42" y="-18" width="10" height="12" rx="2" style="opacity:0.75"/>
-<rect x="-56" y="0" width="10" height="12" rx="2" style="opacity:0.15"/>
-<rect x="-42" y="0" width="10" height="12" rx="2" style="opacity:0.3"/>
-<rect x="-28" y="0" width="10" height="12" rx="2" style="opacity:0.15"/>
-<rect x="-14" y="0" width="10" height="12" rx="2" style="opacity:1"/>
-<rect x="0" y="0" width="10" height="12" rx="2" style="opacity:0.75"/>
-<rect x="14" y="0" width="10" height="12" rx="2" style="opacity:0.15"/>
-<rect x="28" y="0" width="10" height="12" rx="2" style="opacity:1"/>
-<rect x="42" y="0" width="10" height="12" rx="2" style="opacity:0.15"/>
-<rect x="-56" y="18" width="10" height="12" rx="2" style="opacity:0.3"/>
-<rect x="-42" y="18" width="10" height="12" rx="2" style="opacity:1"/>
-<rect x="-28" y="18" width="10" height="12" rx="2" style="opacity:0.15"/>
-<rect x="-14" y="18" width="10" height="12" rx="2" style="opacity:1"/>
-<rect x="0" y="18" width="10" height="12" rx="2" style="opacity:1"/>
-<rect x="14" y="18" width="10" height="12" rx="2" style="opacity:0.75"/>
-<rect x="28" y="18" width="10" height="12" rx="2" style="opacity:0.15"/>
-<rect x="42" y="18" width="10" height="12" rx="2" style="opacity:0.3"/>
-</g>
-<text class="rv-caption" y="76">Embeddings</text>
-<text class="rv-sub" y="94">Hugging Face</text>
-</g>
-
-<path class="rv-link" d="M382 228 H436" marker-end="url(#rv-arrow)"/>
-
-<!-- vector store -->
-<g class="rv-store" transform="translate(494 228)">
-<path class="rv-cyl" d="M-50 -36 V36 A50 14 0 0 0 50 36 V-36"/>
-<ellipse class="rv-cyl-top" cx="0" cy="-36" rx="50" ry="14"/>
-<path class="rv-cyl-ring" d="M-50 -6 A50 14 0 0 0 50 -6M-50 18 A50 14 0 0 0 50 18"/>
-<text class="rv-caption" y="76">ChromaDB</text>
-<text class="rv-sub" y="94">vector store</text>
-</g>
-
-<!-- retrieval bus -->
-<path class="rv-link" d="M494 280 V358"/>
-<path class="rv-bus" d="M494 358 H160"/>
-<path class="rv-link" d="M160 358 V374" marker-end="url(#rv-arrow)"/>
-<path class="rv-link rv-hot" d="M300 358 V374" marker-end="url(#rv-arrow)"/>
-<path class="rv-link" d="M440 358 V374" marker-end="url(#rv-arrow)"/>
-<text class="rv-tag" x="484" y="350">top-k retrieval</text>
-
-<!-- chunks -->
-<g class="rv-chunk" transform="translate(160 404)"><rect x="-62" y="-28" width="124" height="56" rx="10"/><path d="M-46 -8H38M-46 4H24"/><text x="-46" y="20">notes.pdf · p.4</text></g>
-<g class="rv-chunk rv-chunk-hot" transform="translate(300 404)"><rect x="-62" y="-28" width="124" height="56" rx="10"/><path d="M-46 -8H38M-46 4H24"/><text x="-46" y="20">notes.pdf · p.12</text></g>
-<g class="rv-chunk" transform="translate(440 404)"><rect x="-62" y="-28" width="124" height="56" rx="10"/><path d="M-46 -8H38M-46 4H24"/><text x="-46" y="20">notes.pdf · p.13</text></g>
-
-<path class="rv-link" d="M160 432 Q160 452 238 466" marker-end="url(#rv-arrow)"/>
-<path class="rv-link rv-hot" d="M300 432 V452" marker-end="url(#rv-arrow)"/>
-<path class="rv-link" d="M440 432 Q440 452 362 466" marker-end="url(#rv-arrow)"/>
-
-<!-- llm -->
-<circle cx="300" cy="482" r="70" fill="url(#rv-glow)"/>
-<g class="rv-llm" transform="translate(300 482)">
-<rect x="-90" y="-26" width="180" height="52" rx="26"/>
-<text class="rv-llm-title" x="0" y="0">Llama 3.1</text>
-<text class="rv-llm-sub" x="0" y="16">via Groq · grounded prompt</text>
-</g>
-
-<g class="rv-side" transform="translate(76 482)"><rect x="-62" y="-17" width="124" height="34" rx="17"/><text y="5">Eval: accuracy</text></g>
-<g class="rv-side rv-side-warn" transform="translate(524 482)"><rect x="-62" y="-17" width="124" height="34" rx="17"/><text y="5">Not in notes? Says so</text></g>
-
-<path class="rv-link rv-hot" d="M300 508 V532" marker-end="url(#rv-arrow)"/>
-
-<!-- answer -->
-<g class="rv-answer" transform="translate(300 576)">
-<rect x="-190" y="-40" width="380" height="80" rx="16"/>
-<path class="rv-answer-lines" d="M-166 -16H120M-166 0H86"/>
-<g class="rv-cite" transform="translate(-102 22)"><rect x="-64" y="-11" width="128" height="22" rx="11"/><text y="4">↳ notes.pdf · p.12</text></g>
-<g class="rv-check" transform="translate(126 22)"><rect x="-44" y="-11" width="88" height="22" rx="11"/><text y="4">✓ grounded</text></g>
-</g>
-</svg>
-</div>
-</div>
-
-<div class="project-info">
-<span class="project-num">02 / RAG</span>
-<h3>Study Assistant</h3>
-<p class="project-sub">RAG over course notes</p>
-<ul class="project-points">
-<li>Answers questions from uploaded PDF notes and cites the exact file and page for every answer.</li>
-<li>Stores notes as Hugging Face embeddings in ChromaDB; the prompt keeps answers grounded and refuses when the notes don't cover it.</li>
-<li>Includes an evaluation script that measures answer accuracy and correct-page retrieval.</li>
-</ul>
-<ul class="tags"><li>Python</li><li>LangChain</li><li>ChromaDB</li><li>Groq Llama 3.1</li><li>Streamlit</li></ul>
-</div>
-
-</article>
-
-<!-- TOXICITY -->
-
-<article class="project reveal">
-
-<div class="project-media spotlight">
-<div class="ill">
-<svg class="ill-svg" viewBox="0 0 600 600" role="img" aria-labelledby="tox-t tox-d">
-<title id="tox-t">Context-aware toxicity detection</title>
-<desc id="tox-d">The same message, "You're unbelievable.", appears in two conversations. A transformer reads each message together with its context and labels the friendly one not toxic and the hostile one toxic. Predictions run in real time in a Streamlit demo.</desc>
-<rect width="600" height="600" fill="url(#ig-grid)"/>
-<text class="i-ma" x="300" y="36">same message · different context</text>
-<rect class="i-card" x="30" y="56" width="255" height="236" rx="16"/>
-<text class="i-m i-start" x="48" y="82">context A</text>
-<g transform="translate(46 96)"><rect class="i-bub" width="206" height="38" rx="14"/><text class="i-msg i-start" x="14" y="24">I finished my first marathon!</text></g>
-<g transform="translate(63 144)"><rect class="i-bub-out" width="206" height="38" rx="14"/><text class="i-msg i-start" x="14" y="24">Under four hours, too.</text></g>
-<path class="i-bracket" d="M38 100 v84"/>
-<g transform="translate(46 214)"><rect class="i-tgt" width="223" height="46" rx="16"/><text class="i-msg-strong i-start" x="16" y="29">You're unbelievable.</text></g>
-<rect class="i-card" x="315" y="56" width="255" height="236" rx="16"/>
-<text class="i-m i-start" x="333" y="82">context B</text>
-<g transform="translate(331 96)"><rect class="i-bub" width="206" height="38" rx="14"/><text class="i-msg i-start" x="14" y="24">You broke my laptop again.</text></g>
-<g transform="translate(348 144)"><rect class="i-bub-out" width="206" height="38" rx="14"/><text class="i-msg i-start" x="14" y="24">And then laughed about it.</text></g>
-<path class="i-bracket" d="M323 100 v84"/>
-<g transform="translate(331 214)"><rect class="i-tgt" width="223" height="46" rx="16"/><text class="i-msg-strong i-start" x="16" y="29">You're unbelievable.</text></g>
-<path class="i-link" d="M157 292 C157 330 230 330 250 356" marker-end="url(#ig-arrow)"/>
-<path class="i-link" d="M442 292 C442 330 370 330 350 356" marker-end="url(#ig-arrow)"/>
-<rect class="i-layer" x="186" y="350" width="228" height="104" rx="14"/>
-<rect class="i-layer" x="178" y="356" width="244" height="104" rx="14"/>
-<rect class="i-card-hot" x="170" y="362" width="260" height="104" rx="14"/>
-<path class="i-attn" d="M206 392 Q263.0 357.48 320 392"/>
-<path class="i-attn" d="M244 392 Q320.0 350.64 396 392"/>
-<path class="i-attn" d="M282 392 Q320.0 364.32 358 392"/>
-<path class="i-attn" d="M206 392 Q244.0 364.32 282 392"/>
-<path class="i-attn" d="M320 392 Q358.0 364.32 396 392"/>
-<circle class="i-tok" cx="206" cy="394" r="6"/>
-<circle class="i-tok" cx="244" cy="394" r="6"/>
-<circle class="i-tok" cx="282" cy="394" r="6"/>
-<circle class="i-tok-hot" cx="320" cy="394" r="6"/>
-<circle class="i-tok-hot" cx="358" cy="394" r="6"/>
-<circle class="i-tok-hot" cx="396" cy="394" r="6"/>
-<text class="i-t" x="300" y="430">Transformer classifier</text>
-<text class="i-m" x="300" y="450">PyTorch · Hugging Face</text>
-<path class="i-link" d="M250 466 C230 490 157 490 157 506" marker-end="url(#ig-arrow)"/>
-<path class="i-link i-link-red" d="M350 466 C370 490 442 490 442 506" marker-end="url(#ig-arrow-red)"/>
-<g transform="translate(157 528)"><rect class="i-pill-g" x="-66.0" y="-15" width="132" height="30" rx="15"/><text class="i-chip-g" y="4.5">✓ not toxic</text></g>
-<g transform="translate(442 528)"><rect class="i-pill-r" x="-66.0" y="-15" width="132" height="30" rx="15"/><text class="i-chip-r" y="4.5">⚠ toxic</text></g>
-<g transform="translate(300 576)"><rect class="i-pill-n" x="-125.0" y="-15" width="250" height="30" rx="15"/><text class="i-chip" y="4.5">Streamlit demo · real-time</text></g>
-</svg>
-</div>
-</div>
-
-<div class="project-info">
-<span class="project-num">03 / NLP</span>
-<h3>Context-Aware Toxicity Detection</h3>
-<p class="project-sub">Judging a message by the conversation around it</p>
-<ul class="project-points">
-<li>Transformer model that judges whether a message is toxic using the conversation around it, not just the message alone.</li>
-<li>Built a Streamlit demo for real-time predictions.</li>
-</ul>
-<ul class="tags"><li>Python</li><li>PyTorch</li><li>Hugging Face Transformers</li><li>Streamlit</li></ul>
-</div>
-
-</article>
-
-</div>
-
+<section class="band" id="certs" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv"><p class="sub">Certifications</p><h2>Certified by Pearson VUE</h2></div>
+    <div class="certs" id="certlist"></div>
+  </div>
 </section>
 
-<!-- ================= WEB & MOBILE PROJECTS ================= -->
-
-<section id="web-projects" class="section">
-
-<header class="section-head reveal">
-<span class="section-index">04</span>
-<h2 class="section-title">Software <em>projects</em></h2>
-</header>
-
-<div class="projects">
-
-<!-- CHAT APP -->
-
-<article class="project reveal">
-
-<div class="project-media spotlight">
-<div class="ill">
-<svg class="ill-svg" viewBox="0 0 600 500" role="img" aria-labelledby="chat-t chat-d">
-<title id="chat-t">Real-time chat application</title>
-<desc id="chat-d">Two chat windows, for Bharath and Akash, exchange messages instantly through a Node.js and Express server running Socket.IO over WebSockets, with JWT authentication. The app is responsive and deployed on Vercel.</desc>
-<rect width="600" height="500" fill="url(#ig-grid)"/>
-<text class="i-ma" x="300" y="34">real-time · WebSockets</text>
-<rect class="i-card" x="20" y="56" width="184" height="320" rx="16"/>
-<path class="i-divider" d="M20 92 H204"/>
-<circle class="i-avatar" cx="42" cy="74" r="9"/><text class="i-avatar-t" x="42" y="78">B</text>
-<text class="i-t i-start" x="58" y="79">Bharath</text>
-<circle class="i-online" cx="186" cy="74" r="4"/>
-<rect class="i-bub" x="34" y="108" width="110" height="30" rx="12"/><path class="i-sk" d="M46 123H130"/>
-<rect class="i-bub-out" x="94" y="150" width="96" height="30" rx="12"/><path class="i-sk-g" d="M106 165H178"/>
-<rect class="i-bub" x="34" y="192" width="124" height="30" rx="12"/><path class="i-sk" d="M46 207H144"/>
-<rect class="i-bub-out" x="110" y="234" width="80" height="30" rx="12"/><path class="i-sk-g" d="M122 249H178"/>
-<rect class="i-bub" x="34" y="276" width="70" height="30" rx="12"/><path class="i-sk" d="M46 291H90"/>
-<rect class="i-input" x="32" y="334" width="128" height="28" rx="14"/><circle class="i-send" cx="178" cy="348" r="14"/><path class="i-send-ico" d="M172 348h11m-4-4 4 4-4 4"/>
-<rect class="i-card" x="396" y="56" width="184" height="320" rx="16"/>
-<path class="i-divider" d="M396 92 H580"/>
-<circle class="i-avatar" cx="418" cy="74" r="9"/><text class="i-avatar-t" x="418" y="78">A</text>
-<text class="i-t i-start" x="434" y="79">Akash</text>
-<circle class="i-online" cx="562" cy="74" r="4"/>
-<rect class="i-bub-out" x="456" y="108" width="110" height="30" rx="12"/><path class="i-sk-g" d="M468 123H554"/>
-<rect class="i-bub" x="410" y="150" width="96" height="30" rx="12"/><path class="i-sk" d="M422 165H492"/>
-<rect class="i-bub-out" x="442" y="192" width="124" height="30" rx="12"/><path class="i-sk-g" d="M454 207H554"/>
-<rect class="i-bub" x="410" y="234" width="80" height="30" rx="12"/><path class="i-sk" d="M422 249H476"/>
-<rect class="i-bub-out" x="496" y="276" width="70" height="30" rx="12"/><path class="i-sk-g" d="M508 291H554"/>
-<rect class="i-input" x="408" y="334" width="128" height="28" rx="14"/><circle class="i-send" cx="554" cy="348" r="14"/><path class="i-send-ico" d="M548 348h11m-4-4 4 4-4 4"/>
-<circle cx="300" cy="216" r="74" fill="url(#ig-glow)"/>
-<circle class="i-hub-ring" cx="300" cy="216" r="64"/>
-<circle class="i-hub" cx="300" cy="216" r="52"/>
-<text class="i-t" x="300" y="214">Socket.IO</text>
-<text class="i-m i-m-green" x="300" y="232">Node · Express</text>
-<path class="i-link" d="M206 196 H246" marker-end="url(#ig-arrow)"/>
-<path class="i-link i-link-blue" d="M246 236 H206" marker-end="url(#ig-arrow-blue)"/>
-<path class="i-link i-link-blue" d="M354 196 H394" marker-end="url(#ig-arrow-blue)"/>
-<path class="i-link" d="M394 236 H354" marker-end="url(#ig-arrow)"/>
-<circle class="i-runner" r="4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M206 196 H246 A54 54 0 0 1 354 196 H394"/></circle>
-<circle class="i-runner i-runner-blue" r="4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M394 236 H354 A54 54 0 0 1 246 236 H206"/></circle>
-<g transform="translate(300 128)"><rect class="i-pill-g" x="-48" y="-15" width="96" height="30" rx="15"/><path class="i-lock" d="M-36 -3h11v9h-11zM-33.5 -3v-3.5a3 3 0 0 1 6 0v3.5"/><text class="i-chip-g" x="10" y="4.5">JWT auth</text></g>
-<path class="i-link" d="M300 143 V160"/>
-<g transform="translate(300 300)"><rect class="i-pill-n" x="-75.0" y="-15" width="150" height="30" rx="15"/><text class="i-chip" y="4.5">instant delivery</text></g>
-<g transform="translate(84 438)"><rect class="i-pill-n" x="-64.0" y="-15" width="128" height="30" rx="15"/><text class="i-chip" y="4.5">Socket.IO</text></g>
-<g transform="translate(228 438)"><rect class="i-pill-n" x="-64.0" y="-15" width="128" height="30" rx="15"/><text class="i-chip" y="4.5">JWT login</text></g>
-<g transform="translate(372 438)"><rect class="i-pill-n" x="-64.0" y="-15" width="128" height="30" rx="15"/><text class="i-chip" y="4.5">Responsive UI</text></g>
-<g transform="translate(516 438)"><rect class="i-pill-n" x="-64.0" y="-15" width="128" height="30" rx="15"/><text class="i-chip" y="4.5">Vercel</text></g>
-</svg>
-</div>
-</div>
-
-<div class="project-info">
-<span class="project-num">01 / Web App</span>
-<h3>Real-Time Chat Application</h3>
-<p>
-Live messaging over WebSockets with JWT login and a responsive UI, built with Node.js, Express.js and Socket.IO and deployed on Vercel.
-</p>
-<ul class="tags"><li>Node.js</li><li>Express.js</li><li>Socket.IO</li><li>JWT</li></ul>
-<div class="project-links">
-<a href="https://chat-real-project.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-<a href="https://github.com/Bharath5551/real-time-chat-app" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-</div>
-</div>
-
-</article>
-
-<!-- SMART ATTENDANCE -->
-
-<article class="project project-flip reveal">
-
-<div class="project-media spotlight">
-<div class="ill">
-<svg class="ill-svg" viewBox="0 0 600 600" role="img" aria-labelledby="att-t att-d">
-<title id="att-t">Smart Attendance System</title>
-<desc id="att-d">An admin generates a session QR code, a student scans it with the Android app and is marked present. Both apps use separate logins and talk to REST APIs backed by MongoDB, which keeps subject-wise attendance.</desc>
-<rect width="600" height="600" fill="url(#ig-grid)"/>
-<text class="i-ma" x="300" y="34">QR attendance · Android</text>
-<rect class="i-card" x="24" y="56" width="236" height="276" rx="16"/>
-<path class="i-shield" d="M46 72 l9 -4 9 4 v6 c0 6 -4 10 -9 12 c-5 -2 -9 -6 -9 -12z"/>
-<text class="i-t i-start" x="74" y="85">Admin</text>
-<text class="i-m i-start" x="74" y="102">session QR</text>
-<rect class="i-qr-bg" x="66.0" y="138.0" width="152.0" height="152.0" rx="12.0"/><rect class="i-qr" x="74.4" y="210.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="98.4" y="210.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="122.4" y="210.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="138.4" y="162.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="138.4" y="170.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="138.4" y="178.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="138.4" y="202.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="138.4" y="242.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="138.4" y="250.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="138.4" y="266.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="138.4" y="274.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="146.4" y="210.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="146.4" y="218.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="146.4" y="226.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="146.4" y="234.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="154.4" y="210.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="154.4" y="218.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="154.4" y="258.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="154.4" y="266.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="154.4" y="274.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="162.4" y="210.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="162.4" y="226.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="162.4" y="242.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="162.4" y="266.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="162.4" y="274.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="170.4" y="218.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="170.4" y="234.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="170.4" y="242.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="170.4" y="266.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="170.4" y="274.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="178.4" y="210.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="178.4" y="234.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="178.4" y="242.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="178.4" y="250.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="178.4" y="258.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="178.4" y="274.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="186.4" y="218.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="186.4" y="226.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="186.4" y="242.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="186.4" y="258.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="186.4" y="266.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="186.4" y="274.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="194.4" y="210.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="194.4" y="234.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="194.4" y="250.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="194.4" y="258.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="202.4" y="210.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="202.4" y="226.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="202.4" y="234.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="202.4" y="250.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="202.4" y="258.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="202.4" y="266.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="202.4" y="274.4" width="7.2" height="7.2" rx="1"/><rect class="i-qr" x="74.0" y="146.0" width="56.0" height="56.0" rx="8.0"/><rect class="i-qr-bg" x="82.0" y="154.0" width="40.0" height="40.0" rx="4.8"/><rect class="i-qr" x="90.0" y="162.0" width="24.0" height="24.0" rx="4.0"/><rect class="i-qr" x="154.0" y="146.0" width="56.0" height="56.0" rx="8.0"/><rect class="i-qr-bg" x="162.0" y="154.0" width="40.0" height="40.0" rx="4.8"/><rect class="i-qr" x="170.0" y="162.0" width="24.0" height="24.0" rx="4.0"/><rect class="i-qr" x="74.0" y="226.0" width="56.0" height="56.0" rx="8.0"/><rect class="i-qr-bg" x="82.0" y="234.0" width="40.0" height="40.0" rx="4.8"/><rect class="i-qr" x="90.0" y="242.0" width="24.0" height="24.0" rx="4.0"/>
-<path class="i-link i-link-blue" d="M266 214 H364" marker-end="url(#ig-arrow-blue)"/>
-<text class="i-m i-m-blue" x="315" y="204">scan</text>
-<rect class="i-phone" x="372" y="46" width="172" height="300" rx="28"/>
-<rect class="i-screen" x="382" y="56" width="152" height="280" rx="20"/>
-<rect class="i-notch" x="434" y="62" width="48" height="10" rx="5"/>
-<text class="i-t" x="458" y="98">Scan QR</text>
-<rect class="i-qr-bg" x="415.52941176470586" y="141.52941176470588" width="84.94117647058823" height="84.94117647058823" rx="6.705882352941177"/><rect class="i-qr" x="420.4" y="182.2" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="433.8" y="182.2" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="447.2" y="182.2" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="456.2" y="155.3" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="456.2" y="159.8" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="456.2" y="164.3" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="456.2" y="177.7" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="456.2" y="200.0" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="456.2" y="204.5" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="456.2" y="213.5" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="456.2" y="217.9" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="460.6" y="182.2" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="460.6" y="186.6" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="460.6" y="191.1" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="460.6" y="195.6" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="465.1" y="182.2" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="465.1" y="186.6" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="465.1" y="209.0" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="465.1" y="213.5" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="465.1" y="217.9" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="469.6" y="182.2" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="469.6" y="191.1" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="469.6" y="200.0" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="469.6" y="213.5" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="469.6" y="217.9" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="474.0" y="186.6" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="474.0" y="195.6" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="474.0" y="200.0" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="474.0" y="213.5" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="474.0" y="217.9" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="478.5" y="182.2" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="478.5" y="195.6" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="478.5" y="200.0" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="478.5" y="204.5" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="478.5" y="209.0" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="478.5" y="217.9" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="483.0" y="186.6" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="483.0" y="191.1" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="483.0" y="200.0" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="483.0" y="209.0" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="483.0" y="213.5" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="483.0" y="217.9" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="487.5" y="182.2" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="487.5" y="195.6" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="487.5" y="204.5" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="487.5" y="209.0" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="491.9" y="182.2" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="491.9" y="191.1" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="491.9" y="195.6" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="491.9" y="204.5" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="491.9" y="209.0" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="491.9" y="213.5" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="491.9" y="217.9" width="3.7" height="3.7" rx="1"/><rect class="i-qr" x="420.0" y="146.0" width="31.294117647058826" height="31.294117647058826" rx="4.470588235294118"/><rect class="i-qr-bg" x="424.47058823529414" y="150.47058823529412" width="22.352941176470587" height="22.352941176470587" rx="2.6823529411764704"/><rect class="i-qr" x="428.94117647058823" y="154.94117647058823" width="13.411764705882353" height="13.411764705882353" rx="2.235294117647059"/><rect class="i-qr" x="464.70588235294116" y="146.0" width="31.294117647058826" height="31.294117647058826" rx="4.470588235294118"/><rect class="i-qr-bg" x="469.1764705882353" y="150.47058823529412" width="22.352941176470587" height="22.352941176470587" rx="2.6823529411764704"/><rect class="i-qr" x="473.6470588235294" y="154.94117647058823" width="13.411764705882353" height="13.411764705882353" rx="2.235294117647059"/><rect class="i-qr" x="420.0" y="190.70588235294116" width="31.294117647058826" height="31.294117647058826" rx="4.470588235294118"/><rect class="i-qr-bg" x="424.47058823529414" y="195.1764705882353" width="22.352941176470587" height="22.352941176470587" rx="2.6823529411764704"/><rect class="i-qr" x="428.94117647058823" y="199.64705882352942" width="13.411764705882353" height="13.411764705882353" rx="2.235294117647059"/>
-<path class="i-viewfinder" d="M408 150V134H424"/>
-<path class="i-viewfinder" d="M508 150V134H492"/>
-<path class="i-viewfinder" d="M408 218V234H424"/>
-<path class="i-viewfinder" d="M508 218V234H492"/>
-<rect class="i-beam" x="410" y="140" width="96" height="2" rx="1"/>
-<g transform="translate(458 276)"><rect class="i-pill-g" x="-62" y="-16" width="124" height="32" rx="16"/><text class="i-chip-g" y="5">✓ Marked present</text></g>
-<text class="i-m" x="458" y="318">Student</text>
-<path class="i-link" d="M142 332 C142 370 230 380 244 396" marker-end="url(#ig-arrow)"/>
-<path class="i-link" d="M458 346 C458 376 370 380 356 396" marker-end="url(#ig-arrow)"/>
-<g transform="translate(300 418)"><rect class="i-card-hot" x="-70" y="-20" width="140" height="40" rx="20"/><text class="i-t" y="5">REST API</text></g>
-<path class="i-link" d="M300 438 V470" marker-end="url(#ig-arrow)"/>
-<g transform="translate(300 510)"><path class="i-cyl" d="M-44 -26 V26 A44 12 0 0 0 44 26 V-26"/><ellipse class="i-cyl-top" cx="0" cy="-26" rx="44" ry="12"/><path class="i-cyl-ring" d="M-44 0 A44 12 0 0 0 44 0"/><text class="i-m" y="66">MongoDB</text></g>
-<rect class="i-card" x="24" y="462" width="196" height="112" rx="14"/>
-<text class="i-m i-start" x="40" y="486">subject-wise</text>
-<rect class="i-bar" x="44" y="508" width="18" height="52" rx="4"/>
-<rect class="i-bar" x="76" y="522" width="18" height="38" rx="4"/>
-<rect class="i-bar-hot" x="108" y="500" width="18" height="60" rx="4"/>
-<rect class="i-bar" x="140" y="530" width="18" height="30" rx="4"/>
-<rect class="i-bar" x="172" y="514" width="18" height="46" rx="4"/>
-<rect class="i-card" x="380" y="462" width="196" height="112" rx="14"/>
-<text class="i-m i-start" x="396" y="486">separate logins</text>
-<rect class="i-pill-n" x="396" y="498" width="164" height="28" rx="14"/><path class="i-lock" d="M410 509h12v10h-12zM413 509v-4a3 3 0 0 1 6 0v4"/><text class="i-chip i-start" x="432" y="516.5">Student login</text>
-<rect class="i-pill-n" x="396" y="536" width="164" height="28" rx="14"/><path class="i-lock" d="M410 547h12v10h-12zM413 547v-4a3 3 0 0 1 6 0v4"/><text class="i-chip i-start" x="432" y="554.5">Admin login</text>
-</svg>
-</div>
-</div>
-
-<div class="project-info">
-<span class="project-num">02 / Android App</span>
-<h3>Smart Attendance System</h3>
-<p>
-QR-code attendance app with separate student and admin logins and subject-wise tracking, built with Java, Android Studio, MongoDB and REST APIs.
-</p>
-<ul class="tags"><li>Java</li><li>Android</li><li>MongoDB</li><li>REST APIs</li></ul>
-<div class="project-links">
-<a href="https://websites-for-smartattendence.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-<a href="https://github.com/Bharath5551/smart-attendance-backend" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-</div>
-</div>
-
-</article>
-
-<!-- GYM -->
-
-<article class="project reveal">
-
-<div class="project-media spotlight">
-<div class="ill">
-<svg class="ill-svg" viewBox="0 0 600 490" role="img" aria-labelledby="gym-t gym-d">
-<title id="gym-t">PowerZone Gym website</title>
-<desc id="gym-d">A responsive gym website shown on desktop and mobile: a bold hero with a Join Now button, feature cards, and a BMI calculator that turns height and weight into a BMI result. Built with HTML5, CSS3 and JavaScript with smooth animations.</desc>
-<rect width="600" height="490" fill="url(#ig-grid)"/>
-<rect class="i-card" x="20" y="40" width="440" height="330" rx="16"/>
-<path class="i-divider" d="M20 74 H460"/>
-<circle class="i-dot-r" cx="40" cy="57" r="5"/><circle class="i-dot-y" cx="56" cy="57" r="5"/><circle class="i-dot-g" cx="72" cy="57" r="5"/>
-<rect class="i-url" x="150" y="47" width="200" height="20" rx="8"/><text class="i-m" x="250" y="61">kinglifts.vercel.app</text>
-<rect class="i-hero" x="32" y="86" width="416" height="180" rx="12"/>
-<text class="i-brand i-start" x="50" y="112">POWERZONE</text>
-<path class="i-sk" d="M290 108h24"/>
-<path class="i-sk" d="M330 108h24"/>
-<path class="i-sk" d="M370 108h24"/>
-<path class="i-sk" d="M410 108h24"/>
-<text class="i-hero-t i-start" x="50" y="170">TRANSFORM</text>
-<text class="i-hero-t i-start" x="50" y="204">YOUR BODY</text>
-<rect class="i-cta" x="50" y="222" width="104" height="30" rx="8"/><text class="i-cta-t" x="102" y="241.5">Join Now</text>
-<g class="i-weights"><rect x="300" y="166" width="120" height="8" rx="4"/><rect x="292" y="146" width="14" height="48" rx="4"/><rect x="414" y="146" width="14" height="48" rx="4"/><rect x="282" y="154" width="10" height="32" rx="3"/><rect x="428" y="154" width="10" height="32" rx="3"/></g>
-<rect class="i-feat" x="32" y="280" width="130" height="76" rx="10"/><circle class="i-feat-ico" cx="52" cy="302" r="9"/><path class="i-sk" d="M46 326h90M46 340h60"/>
-<rect class="i-feat" x="174" y="280" width="130" height="76" rx="10"/><circle class="i-feat-ico" cx="194" cy="302" r="9"/><path class="i-sk" d="M188 326h90M188 340h60"/>
-<rect class="i-feat" x="316" y="280" width="130" height="76" rx="10"/><circle class="i-feat-ico" cx="336" cy="302" r="9"/><path class="i-sk" d="M330 326h90M330 340h60"/>
-<rect class="i-phone" x="404" y="132" width="176" height="340" rx="28"/>
-<rect class="i-screen" x="414" y="142" width="156" height="320" rx="20"/>
-<rect class="i-notch" x="468" y="148" width="48" height="10" rx="5"/>
-<text class="i-t" x="492" y="184">BMI Calculator</text>
-<text class="i-m i-start" x="428" y="206">Height</text><rect class="i-input" x="428" y="212" width="128" height="28" rx="8"/><text class="i-val i-start" x="440" y="231">175 cm</text>
-<text class="i-m i-start" x="428" y="254">Weight</text><rect class="i-input" x="428" y="260" width="128" height="28" rx="8"/><text class="i-val i-start" x="440" y="279">68 kg</text>
-<rect class="i-cta" x="428" y="304" width="128" height="30" rx="8"/><text class="i-cta-t" x="492" y="323.5">Calculate</text>
-<text class="i-bmi" x="492" y="378">22.2</text>
-<text class="i-chip-g" x="492" y="398">Normal</text>
-<rect class="i-gauge" x="430" y="414" width="124" height="8" rx="4"/>
-<circle class="i-gauge-dot" cx="470" cy="418" r="7"/>
-<text class="i-m" x="492" y="446">height ↔ weight → BMI</text>
-<g transform="translate(82 410)"><rect class="i-pill-n" x="-66.0" y="-15" width="132" height="30" rx="15"/><text class="i-chip" y="4.5">Responsive</text></g>
-<g transform="translate(212 410)"><rect class="i-pill-n" x="-66.0" y="-15" width="132" height="30" rx="15"/><text class="i-chip" y="4.5">Smooth animations</text></g>
-<g transform="translate(342 410)"><rect class="i-pill-n" x="-66.0" y="-15" width="132" height="30" rx="15"/><text class="i-chip" y="4.5">BMI calculator</text></g>
-<text class="i-m" x="212" y="458">HTML5 · CSS3 · JavaScript</text>
-</svg>
-</div>
-</div>
-
-<div class="project-info">
-<span class="project-num">03 / Website</span>
-<h3>PowerZone Gym Website</h3>
-<p>
-Responsive gym website developed using HTML5, CSS3, and JavaScript featuring a BMI calculator, modern UI, and smooth animations.
-</p>
-<ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
-<div class="project-links">
-<a href="https://kinglifts.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-<a href="https://github.com/Bharath5551/gymmembership" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-</div>
-</div>
-
-</article>
-
-</div>
-
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div class="rv">
+      <p class="sub">Contact</p>
+      <h2>Let's build something great together.</h2>
+      <p class="lead">Hiring for software development or Gen AI roles? Email is the easiest way to reach me.</p>
+    </div>
+    <div class="links rv">
+      <div class="glass"><b>Email</b><span>marambeed05@gmail.com</span><button class="copy" id="copy" type="button">Copy</button></div>
+      <a class="glass" href="https://linkedin.com/in/bharathmarambeed"><b>LinkedIn</b><span>linkedin.com/in/bharathmarambeed ↗</span></a>
+      <a class="glass" href="https://github.com/Bharath5551"><b>GitHub</b><span>github.com/Bharath5551 ↗</span></a>
+      <a class="glass" href="https://drive.google.com/file/d/1_I1sfTec0dO9A9qLCDuU9V-JLFVPWNDY/view?usp=sharing"><b>Resume</b><span>View PDF ↗</span></a>
+    </div>
+  </div>
 </section>
 
-<!-- ================= INTERNSHIPS ================= -->
+<footer><span>© 2026 Bharath S Marambeed</span><a href="#top">Back to top ↑</a></footer>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Certificate"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></div>
 
-<section id="internships" class="section">
+<script>
+{
+const ROLES=["Software Developer","Gen AI Developer","Backend & REST APIs","AI agents & RAG"];
+const SKILLS=[["Languages",["Python","Java","TypeScript","JavaScript","SQL"]],["Backend & tools",["REST APIs","Node.js","Express.js","Spring Boot","MongoDB","Docker","Git","Streamlit","Vercel"]],["Generative AI",["Prompt engineering","RAG","LangChain","ChromaDB","LLM APIs","AI agents","Hugging Face Transformers"]],["Machine learning",["PyTorch","NLP","Text classification","Model evaluation","Embeddings"]],["Frontend",["HTML5","CSS3","JavaScript","Responsive design"]],["CS fundamentals",["Data structures","OOP","Debugging","SDLC"]]];
+const PROJECTS=[
+ {cat:"AI",kind:"Flagship · Autonomous AI agent",t:"CASPER",d:"A local-first AI agent that takes a goal, then plans, executes, verifies and remembers the result. Uses NVIDIA Nemotron for reasoning, and risky actions pause for approval in a desktop dialog.",tags:["TypeScript","LLMs","Prompt engineering","NVIDIA Nemotron"],art:"casper"},
+ {cat:"AI",kind:"RAG",t:"Study Assistant",d:"Answers questions from uploaded PDF notes and cites the exact file and page. Embeddings in ChromaDB, Llama 3.1 on Groq, and it says so when the notes don't cover the question. Includes an accuracy evaluation script.",tags:["Python","LangChain","ChromaDB","Groq Llama 3.1","Streamlit"],art:"rag"},
+ {cat:"AI",kind:"NLP",t:"Context-Aware Toxicity Detection",d:"A transformer model that judges whether a message is toxic from the conversation around it, not just the message alone, with a real-time Streamlit demo.",tags:["Python","PyTorch","Hugging Face","Streamlit"],art:"tox"},
+ {cat:"Software",kind:"Web app",t:"Real-Time Chat Application",d:"Live messaging over WebSockets with JWT login and a responsive UI, built with Node.js, Express.js and Socket.IO and deployed on Vercel.",tags:["Node.js","Express.js","Socket.IO","JWT"],img:"images/chatapp.webp",live:"https://chat-real-project.vercel.app",gh:"https://github.com/Bharath5551/real-time-chat-app"},
+ {cat:"Software",kind:"Android app",t:"Smart Attendance System",d:"QR-code attendance app with separate student and admin logins and subject-wise tracking, built with Java, Android Studio, MongoDB and REST APIs.",tags:["Java","Android","MongoDB","REST APIs"],img:"images/attendance1.webp",live:"https://websites-for-smartattendence.vercel.app/",gh:"https://github.com/Bharath5551/smart-attendance-backend"},
+ {cat:"Software",kind:"Website",t:"PowerZone Gym Website",d:"Responsive gym website with a BMI calculator, modern UI and smooth animations, in HTML5, CSS3 and JavaScript.",tags:["HTML5","CSS3","JavaScript"],img:"images/gym.webp",live:"https://kinglifts.vercel.app",gh:"https://github.com/Bharath5551/gymmembership"}
+];
+const JOBS=[
+ {w:"Nov 2025 to Dec 2025",t:"Software Development Engineer Intern",o:"Bluestock Fintech · Remote",p:["Developed and maintained Java backend services and REST APIs for fintech applications.","Analysed logs to find and fix defects, working in an Agile team with Git."]},
+ {w:"May 2025 to Jun 2025",t:"Python Programming Intern",o:"CodTech IT Solutions · Remote",p:["Wrote Python scripts to automate tasks and process business data; built and tested OOP applications."]},
+ {w:"Aug 2024",t:"Java Development Intern",o:"TechnoHacks Solutions · Remote",p:["Built Java applications using OOP, the Collections Framework, exception handling and file I/O."]}
+];
+const CERTS=[
+ {img:"images/ai-certificate.webp",t:"IT Specialist: Artificial Intelligence",i:"Certiport | Pearson VUE",d:"Issued December 15, 2025 · valid 5 years"},
+ {img:"images/java-certificate.webp",t:"IT Specialist: Java",i:"Certiport | Pearson VUE",d:"Issued September 24, 2024"}
+];
+const TERM=[
+ ['<span class="c"># who am i, in code</span>'],
+ ['bharath = <span class="f">Developer</span>(',1],
+ ['    roles=[<span class="s">"Software Developer"</span>, <span class="s">"Gen AI Developer"</span>],',1],
+ ['    builds=[<span class="s">"Web"</span>, <span class="s">"APIs"</span>, <span class="s">"Agents"</span>, <span class="s">"RAG"</span>],',1],
+ ['    stack=[<span class="s">"Java"</span>, <span class="s">"Node.js"</span>, <span class="s">"Python"</span>],',1],
+ ['    data=[<span class="s">"MongoDB"</span>, <span class="s">"ChromaDB"</span>],',1],
+ ['    flagship=<span class="s">"CASPER"</span>,',1],
+ [')',1],
+ [''],
+ ['bharath.<span class="f">build</span>().<span class="f">ship</span>().<span class="f">learn</span>()',1],
+ ['<span class="c">&gt;&gt;&gt; status: open to internships ✓</span>']
+];
 
-<header class="section-head reveal">
-<span class="section-index">05</span>
-<h2 class="section-title">Internship <em>experience</em></h2>
-</header>
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
-<ol class="timeline">
+/* typed roles */
+const ty=document.getElementById("type");
+let ri=0,ci=ROLES[0].length,del=true;
+const tick=()=>{const w=ROLES[ri];ty.textContent=w.slice(0,ci);
+ if(!del&&ci===w.length){del=true;return setTimeout(tick,1800)}
+ if(del&&ci===0){del=false;ri=(ri+1)%ROLES.length}
+ ci+=del?-1:1;setTimeout(tick,del?28:60)};
+if(!RM)setTimeout(tick,2800);
 
-<li class="timeline-item reveal">
-<span class="timeline-date">Nov 2025 – Dec 2025<small>Remote</small></span>
-<div class="timeline-body">
-<h3>Software Development Engineer Intern</h3>
-<p class="timeline-org">Bluestock Fintech</p>
-<ul class="timeline-points">
-<li>Developed and maintained Java backend services and REST APIs for fintech applications.</li>
-<li>Analysed logs to find and fix defects, working in an Agile team with Git.</li>
-</ul>
-</div>
-</li>
+/* stat counters */
+if(!RM)document.querySelectorAll(".stats b").forEach(b=>{const n=+b.dataset.n,d=+(b.dataset.d||0),t0=performance.now()+900;
+ const f=now=>{const p=Math.min(1,Math.max(0,(now-t0)/1600)),e=1-(1-p)**4;b.textContent=(n*e).toFixed(d);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 
-<li class="timeline-item reveal">
-<span class="timeline-date">May 2025 – Jun 2025<small>Remote</small></span>
-<div class="timeline-body">
-<h3>Python Programming Intern</h3>
-<p class="timeline-org">CodTech IT Solutions</p>
-<ul class="timeline-points">
-<li>Wrote Python scripts to automate tasks and process business data; built and tested OOP applications.</li>
-</ul>
-</div>
-</li>
+/* marquee */
+const mqI=["Java","Python","Node.js","LangChain","Spring Boot","RAG","Express.js","ChromaDB","MongoDB","PyTorch","Hugging Face","Docker","AI agents","TypeScript","Socket.IO"];
+const mh=mqI.map(s=>`<span>${esc(s)}</span>`).join("");document.getElementById("mq").innerHTML=mh+mh;
 
-<li class="timeline-item reveal">
-<span class="timeline-date">Aug 2024<small>Remote</small></span>
-<div class="timeline-body">
-<h3>Java Development Intern</h3>
-<p class="timeline-org">TechnoHacks Solutions</p>
-<ul class="timeline-points">
-<li>Built Java applications using OOP, the Collections Framework, exception handling and file I/O.</li>
-</ul>
-</div>
-</li>
+/* 3D dot globe */
+const gc=document.getElementById("gl"),gx=gc.getContext("2d");
+const N=1500,PTS=[],GA=Math.PI*(3-Math.sqrt(5));
+for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=GA*i;PTS.push([Math.cos(t)*r,y,Math.sin(t)*r])}
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const HUB=[];for(let i=0;i<14;i++)HUB.push(PTS[Math.floor(rnd()*N)]);
+const ARCS=[];for(let i=0;i<10;i++){const a=HUB[i%HUB.length],b=HUB[(i*5+3)%HUB.length];if(a!==b)ARCS.push({a,b,o:rnd(),sp:.0025+rnd()*.003})}
+const slerp=(a,b,t)=>{const d=Math.acos(Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])),s=Math.sin(d)||1,k1=Math.sin((1-t)*d)/s,k2=Math.sin(t*d)/s,h=1+.12*Math.sin(Math.PI*t)*Math.min(d,1.6);return[(a[0]*k1+b[0]*k2)*h,(a[1]*k1+b[1]*k2)*h,(a[2]*k1+b[2]*k2)*h]};
+let GW=0,GH=0,rotY=0,tx=0,ty2=0,cxr=0,cyr=0;
+const gsize=()=>{const r=gc.getBoundingClientRect(),dp=Math.min(devicePixelRatio||1,2);GW=r.width;GH=r.height;gc.width=GW*dp;gc.height=GH*dp;gx.setTransform(dp,0,0,dp,0,0)};
+const proj=(p,R)=>{const cy=Math.cos(rotY),sy=Math.sin(rotY);const x=p[0]*cy-p[2]*sy,z=p[0]*sy+p[2]*cy,y=p[1];
+ const tilt=-.35+cxr,ct=Math.cos(tilt),st=Math.sin(tilt);const y2=y*ct-z*st,z2=y*st+z*ct;
+ const cr=Math.cos(cyr),sr=Math.sin(cyr);const x3=x*cr-z2*sr,z3=x*sr+z2*cr;
+ const f=3.2/(3.2-z3);return[GW/2+x3*R*f,GH/2-y2*R*f,z3]};
+const gframe=()=>{gx.clearRect(0,0,GW,GH);const R=Math.min(GW,GH)*.4;
+ cxr+=(ty2-cxr)*.05;cyr+=(tx-cyr)*.05;
+ const halo=gx.createRadialGradient(GW/2,GH/2,R*.85,GW/2,GH/2,R*1.35);halo.addColorStop(0,"rgba(255,107,74,.18)");halo.addColorStop(1,"rgba(255,107,74,0)");gx.fillStyle=halo;gx.fillRect(0,0,GW,GH);
+ for(const p of PTS){const P=proj(p,R);if(P[2]<-.15){gx.fillStyle="rgba(255,255,255,.07)";gx.fillRect(P[0],P[1],1,1);continue}
+  const a=.18+.7*Math.max(0,P[2]);gx.fillStyle=`rgba(237,237,240,${a.toFixed(3)})`;const s=.8+1.2*Math.max(0,P[2]);gx.fillRect(P[0]-s/2,P[1]-s/2,s,s)}
+ const now=performance.now();
+ HUB.forEach((h,i)=>{const P=proj(h,R);if(P[2]<0)return;const ph=(now/1600+i*.37)%1;gx.fillStyle="#ff6b4a";gx.beginPath();gx.arc(P[0],P[1],2.6,0,7);gx.fill();
+  gx.strokeStyle=`rgba(255,107,74,${(.5-ph*.5).toFixed(3)})`;gx.beginPath();gx.arc(P[0],P[1],3+ph*12,0,7);gx.stroke()});
+ gx.lineWidth=1.2;
+ for(const A of ARCS){A.o=(A.o+A.sp)%1.6;let prev=null;const head=Math.min(A.o,1);
+  for(let i=0;i<=40;i++){const t=i/40,P=proj(slerp(A.a,A.b,t),R);if(prev&&P[2]>-.05&&prev[2]>-.05){const d=Math.abs(t-head);gx.strokeStyle=`rgba(255,${(140+d*80)|0},${(110+d*80)|0},${Math.max(.08,.9-d*3).toFixed(3)})`;gx.beginPath();gx.moveTo(prev[0],prev[1]);gx.lineTo(P[0],P[1]);gx.stroke()}prev=P}
+  if(A.o<=1){const P=proj(slerp(A.a,A.b,A.o),R);if(P[2]>-.05){gx.fillStyle="#ffd9cc";gx.beginPath();gx.arc(P[0],P[1],2.4,0,7);gx.fill()}}}
+ gx.lineWidth=1;rotY+=.0022;if(!RM)requestAnimationFrame(gframe)};
+const roG=new ResizeObserver(()=>{gsize();if(RM)gframe()});roG.observe(gc);gsize();gframe();
+addEventListener("pointermove",e=>{tx=(e.clientX/innerWidth-.5)*.5;ty2=(e.clientY/innerHeight-.5)*.4});
 
-</ol>
+/* cursor, progress, nav, timeline */
+const cd=document.getElementById("cd"),cr=document.getElementById("cr"),bar=document.getElementById("bar"),nav=document.getElementById("nav"),tl=document.getElementById("tl"),tlf=document.getElementById("tlf");
+let mx=-100,my=-100,rx=-100,ry=-100;
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;cd.style.transform=`translate(${mx}px,${my}px)`});
+const cloop=()=>{rx+=(mx-rx)*.18;ry+=(my-ry)*.18;cr.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(cloop)};if(!RM)cloop();
+document.addEventListener("pointerover",e=>cr.classList.toggle("big",!!e.target.closest("a,button")));
+const navL=[...nav.querySelectorAll("ul a[href^='#']")];
+const onScroll=()=>{const h=document.documentElement;bar.style.width=h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100+"%";
+ let cur=null;for(const a of navL){const s=document.querySelector(a.getAttribute("href"));if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=a}navL.forEach(a=>a.classList.toggle("on",a===cur));
+ const r=tl.getBoundingClientRect();tlf.style.height=Math.max(0,Math.min(r.height-12,innerHeight*.65-r.top))+"px"};
+addEventListener("scroll",onScroll,{passive:true});
 
-</section>
+/* magnetic buttons */
+if(!RM)document.querySelectorAll(".mag").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener("pointerleave",()=>b.style.transform="")});
 
-<!-- ================= CERTIFICATIONS ================= -->
+/* skills */
+document.getElementById("chips").innerHTML=SKILLS.map(([g,l])=>`<div class="grp glass rv"><h3>${esc(g)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 
-<section id="certifications" class="section">
+/* animated project diagrams */
+const AC="#ff6b4a",LN="rgba(237,237,240,.45)";
+const ARTS={
+ casper:()=>{const st=["Goal","Plan","Execute","Verify","Remember"],cxm=200,cym=125,R=80;
+  const pts=st.map((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[cxm+R*Math.cos(a),cym+R*Math.sin(a),s]});
+  return `<svg viewBox="0 0 400 250" aria-hidden="true"><circle cx="${cxm}" cy="${cym}" r="${R}" fill="none" stroke="${LN}" stroke-width="1.5" class="flow"/>
+  <circle cx="${cxm}" cy="${cym}" r="36" fill="rgba(255,107,74,.15)" stroke="${AC}"><animate attributeName="r" values="34;38;34" dur="3s" repeatCount="indefinite"/></circle><text x="${cxm}" y="${cym+5}" text-anchor="middle" style="font-weight:800">CASPER</text>
+  ${pts.map(([x,y,s],i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#ededf0"><animate attributeName="fill" values="#ededf0;${AC};#ededf0" dur="5s" begin="${i}s" repeatCount="indefinite"/></circle><text x="${(x+(x<cxm-5?-14:x>cxm+5?14:0)).toFixed(1)}" y="${(y+(y<cym?-13:23)).toFixed(1)}" text-anchor="${x<cxm-5?"end":x>cxm+5?"start":"middle"}">${s}</text>`).join("")}
+  <circle r="5" fill="${AC}"><animateMotion dur="5s" repeatCount="indefinite" path="M${cxm},${cym-R} a${R},${R} 0 1,1 -0.1,0"/></circle>
+  <text x="16" y="238" style="font-size:12px;fill:#8d8d9a">Risky actions ask first</text></svg>`},
+ rag:()=>{const box=(x,y,w,t,hl)=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="9" fill="${hl?"rgba(255,107,74,.18)":"rgba(255,255,255,.05)"}" stroke="${hl?AC:"rgba(255,255,255,.25)"}"/><text x="${x+w/2}" y="${y+22}" text-anchor="middle">${t}</text>`;
+  return `<svg viewBox="0 0 400 250" aria-hidden="true">${box(14,30,86,"PDF notes")}${box(14,108,86,"Question")}${box(140,68,100,"Embeddings")}${box(140,148,100,"ChromaDB")}${box(290,108,96,"Llama 3.1",1)}
+  <path d="M100 47 C120 47,120 85,140 85 M100 125 C120 125,120 85,140 85 M190 102 L190 148 M240 165 C265 165,265 125,290 125" fill="none" stroke="${LN}" stroke-width="1.5" class="flow"/>
+  <rect x="270" y="168" width="116" height="42" rx="8" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.2)"/><text x="328" y="186" text-anchor="middle" style="font-size:12px">↳ notes.pdf · p.12</text><text x="328" y="202" text-anchor="middle" style="fill:#3ddc84;font-size:12px;font-weight:700">✓ grounded</text>
+  <circle r="4.5" fill="${AC}"><animateMotion dur="3s" repeatCount="indefinite" path="M100 125 C120 125,120 85,140 85 L190 85 L190 165 L240 165 C265 165,265 125,290 125"/></circle></svg>`},
+ tox:()=>`<svg viewBox="0 0 400 250" aria-hidden="true">
+  <rect x="18" y="26" width="162" height="92" rx="12" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.15)"/><text x="30" y="50" style="font-size:12px;fill:#8d8d9a">I finished my marathon!</text><rect x="30" y="64" width="138" height="34" rx="17" fill="#ededf0"/><text x="99" y="86" text-anchor="middle" style="fill:#0a0a0d">You're unbelievable.</text>
+  <rect x="18" y="136" width="162" height="92" rx="12" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.15)"/><text x="30" y="160" style="font-size:12px;fill:#8d8d9a">You broke my laptop again.</text><rect x="30" y="174" width="138" height="34" rx="17" fill="#ededf0"/><text x="99" y="196" text-anchor="middle" style="fill:#0a0a0d">You're unbelievable.</text>
+  <path d="M180 72 L222 125 M180 182 L222 125 M298 125 L318 72 M298 125 L318 182" stroke="${LN}" stroke-width="1.5" fill="none" class="flow"/>
+  <rect x="222" y="104" width="76" height="42" rx="10" fill="rgba(255,107,74,.18)" stroke="${AC}"><animate attributeName="stroke-opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></rect><text x="260" y="130" text-anchor="middle" style="font-weight:700">Model</text>
+  <rect x="300" y="52" width="94" height="30" rx="15" fill="rgba(61,220,132,.15)" stroke="#3ddc84"/><text x="347" y="72" text-anchor="middle" style="fill:#3ddc84">✓ not toxic</text>
+  <rect x="300" y="168" width="94" height="30" rx="15" fill="rgba(255,107,74,.15)" stroke="${AC}"/><text x="347" y="188" text-anchor="middle" style="fill:${AC}">⚠ toxic</text></svg>`
+};
+const grid=document.getElementById("grid");
+grid.innerHTML=PROJECTS.map(p=>`<article class="card glass rv" data-cat="${esc(p.cat)}"><div class="art">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.t)} screenshot" loading="lazy">`:ARTS[p.art]()}</div><div class="bd"><div class="kind">${esc(p.kind)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${p.live||p.gh?`<div class="lk">${p.live?`<a href="${esc(p.live)}">Live ↗</a>`:""}${p.gh?`<a href="${esc(p.gh)}">GitHub ↗</a>`:""}</div>`:""}</div></article>`).join("");
+const fl=document.getElementById("filters");
+fl.innerHTML=[["All","All"],["AI","AI projects"],["Software","Software"]].map(([c,l],i)=>`<button type="button" class="${i?"":"on"}" data-c="${c}">${l}</button>`).join("");
+fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fl.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+ grid.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",b.dataset.c!=="All"&&c.dataset.cat!==b.dataset.c))});
 
-<header class="section-head reveal">
-<span class="section-index">06</span>
-<h2 class="section-title"><em>Certifications</em></h2>
-</header>
+/* experience */
+tl.insertAdjacentHTML("beforeend",JOBS.map(j=>`<div class="step glass rv"><time>${esc(j.w)}</time><div><h3>${esc(j.t)}</h3><p class="org">${esc(j.o)}</p><ul>${j.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`).join(""));
 
-<div class="certifications-grid">
+/* certificates + lightbox */
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),cl=document.getElementById("certlist");
+cl.innerHTML=CERTS.map(c=>`<article class="cert glass rv"><button type="button" data-full="${esc(c.img)}" aria-label="View ${esc(c.t)} certificate full size"><img src="${esc(c.img)}" alt="${esc(c.t)} certificate" loading="lazy"></button><div><p>${esc(c.i)}</p><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div></article>`).join("");
+cl.addEventListener("click",e=>{const b=e.target.closest("button[data-full]");if(!b)return;lbi.src=b.dataset.full;lbi.alt=b.getAttribute("aria-label");lb.classList.add("on");document.getElementById("lbx").focus()});
+const closeLb=()=>lb.classList.remove("on");
+document.getElementById("lbx").addEventListener("click",closeLb);
+lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 
-<article class="certificate-card spotlight reveal">
+/* spotlight + tilt on glass panels */
+const hov=matchMedia("(hover:hover)").matches;
+document.querySelectorAll(".glass").forEach(g=>{g.addEventListener("pointermove",e=>{const r=g.getBoundingClientRect();g.style.setProperty("--mx",e.clientX-r.left+"px");g.style.setProperty("--my",e.clientY-r.top+"px");
+ if(!RM&&hov&&g.classList.contains("card")){const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;g.style.transform=`perspective(1000px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`}});
+ g.addEventListener("pointerleave",()=>{if(g.classList.contains("card"))g.style.transform=""})});
 
-<button class="certificate-thumb" type="button" data-full="images/ai-certificate.webp" aria-label="View Artificial Intelligence certificate full size">
-<img src="images/ai-certificate.webp" alt="Artificial Intelligence Certification" loading="lazy" width="1400" height="1081">
-<span class="thumb-hint">View ↗</span>
-</button>
+/* copy email */
+const cp=document.getElementById("copy");
+cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("marambeed05@gmail.com");cp.textContent="Copied ✓"}catch(err){cp.textContent="Select to copy"}setTimeout(()=>cp.textContent="Copy",2000)});
 
-<div class="certificate-info">
-<p class="issuer">Certiport | Pearson VUE</p>
-<h3>Information Technology Specialist – Artificial Intelligence</h3>
-<p class="date">Issued: December 15, 2025 <span class="validity">· Valid for 5 Years</span></p>
-</div>
+/* code window typing */
+const term=document.getElementById("term");let tDone=false;
+const typeTerm=async()=>{if(tDone)return;tDone=true;
+ if(RM){term.innerHTML=TERM.map(l=>l[0]).join("\n");return}
+ let out="";
+ for(const [line,typed] of TERM){
+  if(!typed){out+=line+"\n";term.innerHTML=out+"▌";await wait(250);continue}
+  const parts=line.split(/(<[^>]+>|&[a-z]+;)/).filter(Boolean);let cur="";
+  for(const p of parts){if(p[0]==="<"||p[0]==="&"){cur+=p;continue}for(const ch of p){cur+=ch;term.innerHTML=out+cur+"▌";await wait(20)}}
+  out+=cur+"\n"}
+ term.innerHTML=out};
 
-</article>
-
-<article class="certificate-card spotlight reveal">
-
-<button class="certificate-thumb" type="button" data-full="images/java-certificate.webp" aria-label="View Java certificate full size">
-<img src="images/java-certificate.webp" alt="Java Certification" loading="lazy" width="1400" height="1081">
-<span class="thumb-hint">View ↗</span>
-</button>
-
-<div class="certificate-info">
-<p class="issuer">Certiport | Pearson VUE</p>
-<h3>Information Technology Specialist – Java</h3>
-<p class="date">Issued: September 24, 2024</p>
-</div>
-
-</article>
-
-</div>
-
-</section>
-
-<!-- ================= CONTACT ================= -->
-
-<section id="contact" class="section contact">
-
-<header class="section-head reveal">
-<span class="section-index">07</span>
-<h2 class="section-title">Get in <em>touch</em></h2>
-</header>
-
-<div class="contact-panel spotlight reveal">
-
-<p class="contact-kicker">Hiring for software development or Gen AI roles?</p>
-
-<h3 class="contact-title">Let's build something <em>great</em> together.</h3>
-
-<div class="contact-email">
-<a href="mailto:marambeed05@gmail.com" class="email-link">marambeed05@gmail.com</a>
-<button class="copy-btn" type="button" data-copy="marambeed05@gmail.com" aria-label="Copy email address">
-<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
-<span class="copy-label">Copy</span>
-</button>
-</div>
-
-<ul class="contact-links">
-
-<li>
-<a href="https://linkedin.com/in/bharathmarambeed" target="_blank" rel="noopener noreferrer">
-<svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg>
-<span><small>LinkedIn</small>linkedin.com/in/bharathmarambeed</span>
-</a>
-</li>
-
-<li>
-<a href="https://github.com/Bharath5551" target="_blank" rel="noopener noreferrer">
-<svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-<span><small>GitHub</small>github.com/Bharath5551</span>
-</a>
-</li>
-
-<li>
-<a href="https://bharathmportfolio.vercel.app" target="_blank" rel="noopener noreferrer">
-<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-<span><small>Portfolio</small>bharathmportfolio.vercel.app</span>
-</a>
-</li>
-
-</ul>
-
-</div>
-
-</section>
-
-</main>
-
-<footer class="footer">
-<p>© 2026 Bharath S Marambeed</p>
-<a href="#home" class="back-top">Back to top ↑</a>
-</footer>
-
-<dialog class="lightbox" aria-label="Image preview">
-<button class="lightbox-close" type="button" aria-label="Close preview">×</button>
-<img src="" alt="">
-</dialog>
-
-<script src="script.js"></script>
-
+/* reveal on scroll */
+if("IntersectionObserver" in window&&!RM){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;
+  const sib=[...t.parentElement.children].filter(x=>x.classList.contains("rv"));t.style.transitionDelay=Math.min(sib.indexOf(t),5)*.08+"s";
+  t.classList.add("in");io.unobserve(t);if(t.classList.contains("term"))typeTerm()}),{threshold:.1});
+ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+}else{document.body.classList.add("noobs");typeTerm()}
+onScroll();
+}
+</script>
 </body>
-
 </html>
